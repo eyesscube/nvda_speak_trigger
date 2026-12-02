@@ -22,8 +22,8 @@ NVDA mengirim teks yang dipersiapkan untuk diucapkan kepada library AHK. Library
 Struktur file project:
 
 ```text
-nvda\_speak\_trigger-1.0.0.nvda-addon
-NVDA\_Speak.ahk
+nvda_speak_trigger-1.0.0.nvda-addon
+NVDA_Speak.ahk
 demo.ahk
 README.md
 docs/
@@ -31,14 +31,14 @@ docs/
     id.md
 ```
 
-File `.nvda-addon` merupakan installer. `NVDA\_Speak.ahk` adalah library untuk coder. `demo.ahk` merupakan contoh pengujian yang bersifat opsional. Versi minimum NVDA adalah 2024.2 dan target kompatibilitas pada manifest adalah 2026.2. Angka tersebut bukan bukti semua versi telah diuji langsung.
+File `.nvda-addon` merupakan installer. `NVDA_Speak.ahk` adalah library untuk coder. `demo.ahk` merupakan contoh pengujian yang bersifat opsional. Versi minimum NVDA adalah 2024.2 dan target kompatibilitas pada manifest adalah 2026.2. Angka tersebut bukan bukti semua versi telah diuji langsung.
 
 ## 3\. Instalasi dan pengujian pertama
 
 1. Unduh paket `.nvda-addon` dari penerbit proyek.
 2. Pastikan NVDA aktif, buka paket, konfirmasi instalasi, kemudian restart NVDA. Jika Enter tidak membuka dialog, gunakan menu NVDA > Tools > Add-on Store > Install from external source. Nama menu dapat berbeda menurut bahasa atau versi.
 3. Pastikan add-on aktif. Hentikan receiver speech lain yang sedang aktif.
-4. Unduh demo dan library ke folder yang sama. Jalankan `demo.ahk` menggunakan AutoHotkey v2. Pastikan `NVDA\_Speak.ahk` berada di folder yang sama.
+4. Unduh demo dan library ke folder yang sama. Jalankan `demo.ahk` menggunakan AutoHotkey v2. Pastikan `NVDA_Speak.ahk` berada di folder yang sama.
 5. Buka Notepad dan ketik `welcome to the bedroom`. Baca baris menggunakan NVDA+Panah Atas (layout desktop) atau NVDA+L (layout laptop). Hasil yang diharapkan adalah bunyi 1000 Hz selama 150 ms.
 6. Uji `welcome to the kitchen` untuk bunyi 1500 Hz dan `game over` sebagai satu ucapan utuh untuk bunyi 400 Hz. Tunggu lebih lama dari cooldown sebelum mengulang.
 7. Hentikan demo melalui menu ikon AHK di system tray sebelum menjalankan project sendiri. Tidak adanya jendela receiver yang terlihat merupakan hal normal.
@@ -47,15 +47,15 @@ Jika memakai script pihak ketiga, instal add-on lalu jalankan script atau EXE se
 
 ## 4\. Membuat project AHK sendiri
 
-Letakkan `NVDA\_Speak.ahk` dan `main.ahk` dalam satu folder. Salin contoh lengkap berikut ke `main.ahk`.
+Letakkan `NVDA_Speak.ahk` dan `main.ahk` dalam satu folder. Salin contoh lengkap berikut ke `main.ahk`.
 
 ```autohotkey
 #Requires AutoHotkey v2.0
 #SingleInstance Force
-#Include NVDA\_Speak.ahk
+#Include NVDA_Speak.ahk
 
 NVDASpeak("welcome to the bedroom", Bedroom)
-NVDASpeak("welcome to the kitchen", (\*) => SoundBeep(1500, 150))
+NVDASpeak("welcome to the kitchen", (*) => SoundBeep(1500, 150))
 NVDASpeak("game over", GameOver, "exact", 1000)
 
 Bedroom() {
@@ -135,7 +135,7 @@ PlayTone(freq) {
 ```autohotkey
 NVDASpeak("bedroom", PlayBedroom)
 PlayBedroom() {
-    path := A\_ScriptDir "\\bedroom.wav"
+    path := A_ScriptDir "\\bedroom.wav"
     if FileExist(path)
         SoundPlay path
 }
@@ -146,7 +146,7 @@ Letakkan bedroom.wav di samping script atau EXE. File audio tidak otomatis dimas
 ### Menghapus aturan saat script aktif
 
 ```autohotkey
-bedroomId := NVDASpeak("bedroom", (\*) => SoundBeep(1000, 150))
+bedroomId := NVDASpeak("bedroom", (*) => SoundBeep(1000, 150))
 F6:: {
     global bedroomId
     NVDA.OffSpeak(bedroomId)
@@ -157,7 +157,7 @@ F6 menghapus aturan. Untuk mengaktifkannya kembali, daftarkan ulang dan simpan I
 
 ### Menggabungkan ke script yang sudah ada
 
-Tambahkan #Include dan pendaftaran trigger pada bagian startup yang benar-benar dijalankan. Pertahankan fungsi project yang sudah ada. Jangan menggunakan nama class NVDA atau fungsi NVDASpeak untuk bagian lain. Jika project sudah menangani WM\_COPYDATA, koordinasikan handler dan filter window/pesan. Hanya satu receiver dapat berjalan sekaligus. Buat callback sesingkat mungkin. Aksi yang menyebabkan NVDA mengucapkan frasa pemicu lagi dapat menghasilkan loop. Gunakan frasa yang spesifik dan pengaman pada logika aksi sendiri.
+Tambahkan #Include dan pendaftaran trigger pada bagian startup yang benar-benar dijalankan. Pertahankan fungsi project yang sudah ada. Jangan menggunakan nama class NVDA atau fungsi NVDASpeak untuk bagian lain. Jika project sudah menangani WM_COPYDATA, koordinasikan handler dan filter window/pesan. Hanya satu receiver dapat berjalan sekaligus. Buat callback sesingkat mungkin. Aksi yang menyebabkan NVDA mengucapkan frasa pemicu lagi dapat menghasilkan loop. Gunakan frasa yang spesifik dan pengaman pada logika aksi sendiri.
 
 ## 8\. Compile dan distribusi EXE
 
@@ -176,9 +176,9 @@ Uji script .ahk dahulu. Buka Ahk2Exe, pilih main.ahk, tentukan base v2 dan nama 
 
 ## 10\. Arsitektur dan protokol untuk pengembang lanjutan
 
-Komponen NVDA mendaftarkan `speech.extensions.pre\_speech`. String dalam satu speechSequence digabung dengan spasi, sedangkan perintah speech non-string diabaikan. Teks dipangkas, karakter NUL internal diganti spasi, lalu dienkode UTF-16LE dengan NUL penutup. Data kosong atau terlalu besar dibuang. Callback mengisi antrean Python tanpa menunggu. Worker daemon bertugas mengirim pesan Windows di luar callback speech.
+Komponen NVDA mendaftarkan `speech.extensions.pre_speech`. String dalam satu speechSequence digabung dengan spasi, sedangkan perintah speech non-string diabaikan. Teks dipangkas, karakter NUL internal diganti spasi, lalu dienkode UTF-16LE dengan NUL penutup. Data kosong atau terlalu besar dibuang. Callback mengisi antrean Python tanpa menunggu. Worker daemon bertugas mengirim pesan Windows di luar callback speech.
 
-Worker mencari window dengan judul `NVDA Speak Trigger Receiver 7E21C9 v2` melalui FindWindowW. Pengiriman menggunakan SendMessageTimeoutW dengan WM\_COPYDATA (0x004A), flags 0x0023, timeout nominal 100 ms dan wParam 0. COPYDATASTRUCT berisi dwData 0x4E535432, cbData (jumlah byte termasuk penutup) dan lpData (pointer data UTF-16LE). Batas data 65536 byte termasuk terminator. Receiver memeriksa window, magic, ukuran, pointer dan NUL penutup, lalu menyalin teks sebelum mengembalikan hasil. Nilai 1 berarti paket diterima, 0 berarti ditolak. Pengirim tidak memproses konfirmasi tersebut atau mengulang pengiriman. Magic bukan autentikasi. Jangan memakai PostMessage untuk pointer WM\_COPYDATA.
+Worker mencari window dengan judul `NVDA Speak Trigger Receiver 7E21C9 v2` melalui FindWindowW. Pengiriman menggunakan SendMessageTimeoutW dengan WM_COPYDATA (0x004A), flags 0x0023, timeout nominal 100 ms dan wParam 0. COPYDATASTRUCT berisi dwData 0x4E535432, cbData (jumlah byte termasuk penutup) dan lpData (pointer data UTF-16LE). Batas data 65536 byte termasuk terminator. Receiver memeriksa window, magic, ukuran, pointer dan NUL penutup, lalu menyalin teks sebelum mengembalikan hasil. Nilai 1 berarti paket diterima, 0 berarti ditolak. Pengirim tidak memproses konfirmasi tersebut atau mengulang pengiriman. Magic bukan autentikasi. Jangan memakai PostMessage untuk pointer WM_COPYDATA.
 
 Antrean Python dan AHK masing-masing maksimal 64 item. Library memproses antrean melalui timer, busy flag dan salinan array aturan. Callback berjalan berurutan dalam drain. Exception bertipe Error ditangkap dan dilaporkan melalui OutputDebug. Tidak tersedia jaminan pengiriman, riwayat event publik atau broadcast ke beberapa receiver.
 
@@ -195,7 +195,7 @@ Referensi teknis untuk dibaca lebih lanjut:
 * NVDA developer guide: https://api.nvaccess.org/releases/2024.2/documentation/developerGuide.html
 * NVDA project: https://github.com/nvaccess/nvda
 * AutoHotkey v2 OnMessage: https://www.autohotkey.com/docs/v2/lib/OnMessage.htm
-* AutoHotkey v2 #Include: https://www.autohotkey.com/docs/v2/lib/\_Include.htm
-* Microsoft WM\_COPYDATA: https://learn.microsoft.com/en-us/windows/win32/dataxchg/wm-copydata
+* AutoHotkey v2 #Include: https://www.autohotkey.com/docs/v2/lib/_Include.htm
+* Microsoft WM_COPYDATA: https://learn.microsoft.com/en-us/windows/win32/dataxchg/wm-copydata
 * Microsoft SendMessageTimeoutW: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessagetimeoutw
 

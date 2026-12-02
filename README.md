@@ -21,18 +21,18 @@ NVDA Speak Trigger is a local speech bridge for NVDA and AutoHotkey. It forwards
 
 ## Quick start
 
-1. Download and install [nvda\_speak\_trigger-1.0.0.nvda-addon](nvda_speak_trigger-1.0.0.nvda-addon), then restart NVDA.
+1. Download and install [nvda_speak_trigger-1.0.0.nvda-addon](nvda_speak_trigger-1.0.0.nvda-addon), then restart NVDA.
 2. Install AutoHotkey v2 if you are running an uncompiled script.
-3. Download [NVDA\_Speak.ahk](NVDA_Speak.ahk) and [demo.ahk](demo.ahk) into the same folder. Run the demo to test the bridge. For your own project, place the library beside `main.ahk` and exit the demo first.
+3. Download [NVDA_Speak.ahk](NVDA_Speak.ahk) and [demo.ahk](demo.ahk) into the same folder. Run the demo to test the bridge. For your own project, place the library beside `main.ahk` and exit the demo first.
 4. Save and run the following script, then have NVDA read `welcome to the bedroom` in Notepad.
 
 ```autohotkey
 #Requires AutoHotkey v2.0
 #SingleInstance Force
-#Include NVDA\_Speak.ahk
+#Include NVDA_Speak.ahk
 
 NVDASpeak("welcome to the bedroom", Bedroom)
-NVDASpeak("game over", (\*) => SoundBeep(400, 300))
+NVDASpeak("game over", (*) => SoundBeep(400, 300))
 
 Bedroom() {
     SoundBeep 1000, 150

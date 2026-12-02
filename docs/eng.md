@@ -20,8 +20,8 @@ NVDA forwards prepared speech text to a local receiver. The supplied AHK library
 The project files are:
 
 ```text
-nvda\_speak\_trigger-1.0.0.nvda-addon
-NVDA\_Speak.ahk
+nvda_speak_trigger-1.0.0.nvda-addon
+NVDA_Speak.ahk
 demo.ahk
 README.md
 docs/
@@ -29,14 +29,14 @@ docs/
     id.md
 ```
 
-The `.nvda-addon` file is the installer. `NVDA\_Speak.ahk` is the reusable library. `demo.ahk` is an optional example for testing. The minimum NVDA version is 2024.2, and the declared compatibility target is 2026.2. This does not establish runtime testing across the entire range.
+The `.nvda-addon` file is the installer. `NVDA_Speak.ahk` is the reusable library. `demo.ahk` is an optional example for testing. The minimum NVDA version is 2024.2, and the declared compatibility target is 2026.2. This does not establish runtime testing across the entire range.
 
 ## 3\. Installation and first test
 
 1. Download the `.nvda-addon` release package from the project publisher.
 2. Start NVDA and open the package. Confirm installation and restart NVDA. If opening the file does nothing, use NVDA menu > Tools > Add-on Store > Install from external source (wording may vary).
 3. Confirm the add-on is enabled. Stop any other active speech receiver.
-4. Download the demo and library into the same folder, then run `demo.ahk` with AutoHotkey v2. Keep `NVDA\_Speak.ahk` in the same directory.
+4. Download the demo and library into the same folder, then run `demo.ahk` with AutoHotkey v2. Keep `NVDA_Speak.ahk` in the same directory.
 5. Open Notepad, type `welcome to the bedroom`, then read the current line using NVDA+Up Arrow (desktop layout) or NVDA+L (laptop layout). The expected action is a 1000 Hz beep for 150 ms.
 6. Read `welcome to the kitchen` for a 1500 Hz beep. Read `game over` alone for a 400 Hz beep. Wait longer than the cooldown before repeating.
 7. Exit the demo via its AutoHotkey tray menu before running your own script. A hidden receiver window is normal.
@@ -45,15 +45,15 @@ For third-party scripts: install the add-on once and run the compatible `.ahk` o
 
 ## 4\. Create your own project
 
-Place `NVDA\_Speak.ahk` and `main.ahk` in the same folder. Save this complete example as `main.ahk`:
+Place `NVDA_Speak.ahk` and `main.ahk` in the same folder. Save this complete example as `main.ahk`:
 
 ```autohotkey
 #Requires AutoHotkey v2.0
 #SingleInstance Force
-#Include NVDA\_Speak.ahk
+#Include NVDA_Speak.ahk
 
 NVDASpeak("welcome to the bedroom", Bedroom)
-NVDASpeak("welcome to the kitchen", (\*) => SoundBeep(1500, 150))
+NVDASpeak("welcome to the kitchen", (*) => SoundBeep(1500, 150))
 NVDASpeak("game over", GameOver, "exact", 1000)
 
 Bedroom() {
@@ -133,7 +133,7 @@ PlayTone(freq) {
 ```autohotkey
 NVDASpeak("bedroom", PlayBedroom)
 PlayBedroom() {
-    path := A\_ScriptDir "\\bedroom.wav"
+    path := A_ScriptDir "\\bedroom.wav"
     if FileExist(path)
         SoundPlay path
 }
@@ -144,7 +144,7 @@ Keep the WAV beside the script or compiled EXE. It is not automatically embedded
 ### Register and remove dynamically
 
 ```autohotkey
-bedroomId := NVDASpeak("bedroom", (\*) => SoundBeep(1000, 150))
+bedroomId := NVDASpeak("bedroom", (*) => SoundBeep(1000, 150))
 F6:: {
     global bedroomId
     NVDA.OffSpeak(bedroomId)
@@ -155,7 +155,7 @@ Pressing F6 removes the rule. Register again to enable it, retaining the new ID.
 
 ### Add to an existing project
 
-Add `#Include NVDA\_Speak.ahk` to your script, place registrations in startup code that actually executes, and retain your existing functions. Avoid naming your own class `NVDA` or function `NVDASpeak`. Avoid duplicate receivers. If your project already handles WM\_COPYDATA, coordinate handlers and verify window/message filtering. Keep actions short; long or blocking actions delay processing. A callback that produces the same NVDA speech can cause feedback loops, so use specific phrases and guard your own actions.
+Add `#Include NVDA_Speak.ahk` to your script, place registrations in startup code that actually executes, and retain your existing functions. Avoid naming your own class `NVDA` or function `NVDASpeak`. Avoid duplicate receivers. If your project already handles WM_COPYDATA, coordinate handlers and verify window/message filtering. Keep actions short; long or blocking actions delay processing. A callback that produces the same NVDA speech can cause feedback loops, so use specific phrases and guard your own actions.
 
 ## 8\. Compile and distribute
 
@@ -174,9 +174,9 @@ Test the source script first. Open Ahk2Exe, select `main.ahk`, choose a v2 base 
 
 ## 10\. Architecture and protocol (advanced)
 
-The NVDA component registers `speech.extensions.pre\_speech`. It joins string elements in a single `speechSequence` with spaces, ignores non-string speech commands, trims text, replaces embedded NUL with spaces and encodes UTF-16LE with a terminating NUL. Empty or oversized payloads are discarded. A nonblocking Python queue feeds a daemon worker; no synchronous Windows send occurs inside the speech callback.
+The NVDA component registers `speech.extensions.pre_speech`. It joins string elements in a single `speechSequence` with spaces, ignores non-string speech commands, trims text, replaces embedded NUL with spaces and encodes UTF-16LE with a terminating NUL. Empty or oversized payloads are discarded. A nonblocking Python queue feeds a daemon worker; no synchronous Windows send occurs inside the speech callback.
 
-The worker locates the window by title `NVDA Speak Trigger Receiver 7E21C9 v2` using FindWindowW. It uses SendMessageTimeoutW with WM\_COPYDATA (`0x004A`), flags `0x0023`, nominal timeout 100 ms, and wParam 0. COPYDATASTRUCT contains dwData `0x4E535432`, cbData (bytes including terminator), and lpData pointing to the encoded payload. Maximum payload is 65536 bytes including terminator. The receiver validates window, magic, length, pointer and terminating NUL, copies text before returning, then schedules rule processing. It returns 1 for accepted packets and 0 for rejected packets. The sender does not act on the acknowledgement or retry. The marker is not authentication. Do not use PostMessage with WM\_COPYDATA pointers.
+The worker locates the window by title `NVDA Speak Trigger Receiver 7E21C9 v2` using FindWindowW. It uses SendMessageTimeoutW with WM_COPYDATA (`0x004A`), flags `0x0023`, nominal timeout 100 ms, and wParam 0. COPYDATASTRUCT contains dwData `0x4E535432`, cbData (bytes including terminator), and lpData pointing to the encoded payload. Maximum payload is 65536 bytes including terminator. The receiver validates window, magic, length, pointer and terminating NUL, copies text before returning, then schedules rule processing. It returns 1 for accepted packets and 0 for rejected packets. The sender does not act on the acknowledgement or retry. The marker is not authentication. Do not use PostMessage with WM_COPYDATA pointers.
 
 Python and AHK queues each hold up to 64 items. The library drains queued text via a timer, using a busy flag and a cloned rules array. Callbacks run sequentially within the drain; exceptions of type Error are caught and reported to OutputDebug. There is no delivery guarantee, public event history, or multi-receiver broadcast.
 
@@ -193,7 +193,7 @@ Technical reference links (for further reading):
 * NVDA developer guide: https://api.nvaccess.org/releases/2024.2/documentation/developerGuide.html
 * NVDA project: https://github.com/nvaccess/nvda
 * AutoHotkey v2 OnMessage: https://www.autohotkey.com/docs/v2/lib/OnMessage.htm
-* AutoHotkey v2 #Include: https://www.autohotkey.com/docs/v2/lib/\_Include.htm
-* Microsoft WM\_COPYDATA: https://learn.microsoft.com/en-us/windows/win32/dataxchg/wm-copydata
+* AutoHotkey v2 #Include: https://www.autohotkey.com/docs/v2/lib/_Include.htm
+* Microsoft WM_COPYDATA: https://learn.microsoft.com/en-us/windows/win32/dataxchg/wm-copydata
 * Microsoft SendMessageTimeoutW: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessagetimeoutw
 
