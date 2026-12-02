@@ -2,7 +2,7 @@
 
 **Turn NVDA speech into AutoHotkey triggers. Install once, script your own actions.**
 
-First public release · Package version 2.0.0 · NVDA 2024.2 or later (minimum API version) · AutoHotkey v2 · Windows
+First public release · Package version 1.0.0 · NVDA 2024.2 or later (minimum API version) · AutoHotkey v2 · Windows
 
 [English developer guide](docs/eng.md) | [Panduan pengembang Bahasa Indonesia](docs/id.md)
 
@@ -14,14 +14,14 @@ NVDA Speak Trigger is a local speech bridge for NVDA and AutoHotkey. It forwards
 
 ## Downloads
 
-* [NVDA add-on](nvda_speak_trigger-2.0.0.nvda-addon) — install once in NVDA.
+* [NVDA add-on](nvda_speak_trigger-1.0.0.nvda-addon) — install once in NVDA.
 * [AutoHotkey library](NVDA_Speak.ahk) — include in your scripts.
 * [Demo script](demo.ahk) — test the bridge with sample phrases.
 * [English documentation](docs/eng.md) | [Dokumentasi Bahasa Indonesia](docs/id.md).
 
 ## Quick start
 
-1. Download and install [nvda\_speak\_trigger-2.0.0.nvda-addon](nvda_speak_trigger-2.0.0.nvda-addon), then restart NVDA.
+1. Download and install [nvda\_speak\_trigger-1.0.0.nvda-addon](nvda_speak_trigger-1.0.0.nvda-addon), then restart NVDA.
 2. Install AutoHotkey v2 if you are running an uncompiled script.
 3. Download [NVDA\_Speak.ahk](NVDA_Speak.ahk) and [demo.ahk](demo.ahk) into the same folder. Run the demo to test the bridge. For your own project, place the library beside `main.ahk` and exit the demo first.
 4. Save and run the following script, then have NVDA read `welcome to the bedroom` in Notepad.

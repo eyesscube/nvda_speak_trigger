@@ -170,7 +170,7 @@ Test the source script first. Open Ahk2Exe, select `main.ahk`, choose a v2 base 
 * Exact match fails: try substring; NVDA may append role names, punctuation or other text.
 * Duplicate or missing triggers: inspect repeated rules and cooldown. Long callbacks, multiple speech calls, queue limits and delivery timeouts can cause missed events.
 * EXE fails: verify compiler base, external assets, single receiver, and compatible Windows session and integrity levels. Do not elevate unnecessarily.
-* NVDA logs: open NVDA menu > Tools > View log. Look for `NVDA Speak Trigger 2.0.0: speech bridge registered`, `speech callback failed`, or `delivery failed`. Registration only confirms the hook, not successful IPC. Missing receiver, timeout or full queue may silently drop messages. AHK callback errors are sent to OutputDebug, not a visible dialog. Review logs for sensitive data before sharing.
+* NVDA logs: open NVDA menu > Tools > View log. Look for `NVDA Speak Trigger 1.0.0: speech bridge registered`, `speech callback failed`, or `delivery failed`. Registration only confirms the hook, not successful IPC. Missing receiver, timeout or full queue may silently drop messages. AHK callback errors are sent to OutputDebug, not a visible dialog. Review logs for sensitive data before sharing.
 
 ## 10\. Architecture and protocol (advanced)
 

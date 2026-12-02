@@ -22,7 +22,7 @@ NVDA mengirim teks yang dipersiapkan untuk diucapkan kepada library AHK. Library
 Struktur file project:
 
 ```text
-nvda\_speak\_trigger-2.0.0.nvda-addon
+nvda\_speak\_trigger-1.0.0.nvda-addon
 NVDA\_Speak.ahk
 demo.ahk
 README.md
@@ -172,7 +172,7 @@ Uji script .ahk dahulu. Buka Ahk2Exe, pilih main.ahk, tentukan base v2 dan nama 
 * Exact tidak cocok: coba substring karena NVDA mungkin menambahkan tanda baca, peran kontrol atau teks lain.
 * Trigger ganda atau terlewat: cek aturan berulang dan cooldown. Callback lama, sequence terpisah, batas antrean dan timeout dapat menyebabkan trigger terlewat.
 * EXE gagal: cek base compiler, aset eksternal, jumlah receiver, sesi Windows dan tingkat hak akses. Jangan menjalankan sebagai administrator tanpa kebutuhan.
-* Log NVDA: buka menu NVDA > Tools > View log. Cari `NVDA Speak Trigger 2.0.0: speech bridge registered`, `speech callback failed`, atau `delivery failed`. Pesan registered hanya membuktikan hook didaftarkan. Receiver tidak ditemukan, timeout atau antrean penuh dapat menyebabkan pesan hilang tanpa log khusus. Error callback AHK dilaporkan melalui OutputDebug, bukan dialog. Hapus informasi pribadi sebelum membagikan log.
+* Log NVDA: buka menu NVDA > Tools > View log. Cari `NVDA Speak Trigger 1.0.0: speech bridge registered`, `speech callback failed`, atau `delivery failed`. Pesan registered hanya membuktikan hook didaftarkan. Receiver tidak ditemukan, timeout atau antrean penuh dapat menyebabkan pesan hilang tanpa log khusus. Error callback AHK dilaporkan melalui OutputDebug, bukan dialog. Hapus informasi pribadi sebelum membagikan log.
 
 ## 10\. Arsitektur dan protokol untuk pengembang lanjutan
 
